@@ -4,3 +4,7 @@ data/
 *.log
 backups/
 test-results/
+playwright-report/
+*credentials*.json
+client_secret*.json
+tokens*.json

@@ -1,4 +1,8 @@
-# SouJava Brasília — Painel OBS 2.0
+# SouJava Brasília — Painel OBS 3.0
+
+A v3 evolui esta base com YouTube Live, Demo, chat compacto e destaque. Comece por [COMO_USAR.md](COMO_USAR.md); configuração Google em [docs/CONFIGURAR_YOUTUBE.md](docs/CONFIGURAR_YOUTUBE.md) e validação em [docs/TESTES.md](docs/TESTES.md).
+
+As seções abaixo documentam os recursos preservados da v2.
 
 Controle em tempo real sobre a transmissão do OBS: nome do palestrante, QR Code escaneável e mensagens estáticas ou rolantes, com múltiplos perfis visuais.
 

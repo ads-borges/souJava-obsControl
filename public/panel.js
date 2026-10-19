@@ -21,7 +21,7 @@ function initialControls(){for(const [key,caption] of POSITIONS){const option=do
   $(key+'File').addEventListener('change',e=>uploadImage(key,e.target.files?.[0]));
  }
  $('save').onclick=save;
- $('hideAll').onclick=async()=>{for(const key of ['speaker','qr','ticker'])$(key+'Show').checked=false;await save()};
+ $('hideAll').onclick=async()=>{for(const key of ['speaker','qr','ticker'])$(key+'Show').checked=false;if(window.hideLive)window.hideLive();await save()};
  $('resetDefault').onclick=()=>loadPreset('default');
  $('applyPreset').onclick=()=>loadPreset($('presetSelect').value);
  $('createPreset').onclick=createPreset;
@@ -53,7 +53,7 @@ function render(s){draft=clone(s);
  $('speakerName').value=s.speaker.name;$('speakerRole').value=s.speaker.role;
  $('qrUrl').value=s.qr.url;$('qrLabel').value=s.qr.label;$('qrPosition').value=s.qr.position;
  $('tickerText').value=s.ticker.text;$('tickerMode').value=s.ticker.mode;updateTickerPositionOptions(s.ticker.position);
- loaded=true;
+ loaded=true;if(window.renderLive)window.renderLive(s);
 }
 function collect(){const s=clone(draft);
  for(const k of ['primary','secondary','background','text'])s.theme[k]=$('theme'+k.charAt(0).toUpperCase()+k.slice(1)).value;
@@ -63,7 +63,7 @@ function collect(){const s=clone(draft);
   for(const [field] of COLOR_KEYS)s[key].colors[field]=$(key+'Color'+field).value;
   s[key].colors.opacity=Number($(key+'Coloropacity').value);
  }
- s.speaker.name=$('speakerName').value;s.speaker.role=$('speakerRole').value;
+ if(window.collectLive)window.collectLive(s);s.speaker.name=$('speakerName').value;s.speaker.role=$('speakerRole').value;
  s.qr.url=$('qrUrl').value;s.qr.label=$('qrLabel').value;s.qr.position=$('qrPosition').value;
  s.ticker.text=$('tickerText').value;s.ticker.position=$('tickerPosition').value;s.ticker.mode=$('tickerMode').value;
  return s;
