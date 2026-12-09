@@ -5,11 +5,12 @@
   "description": "Painel local de overlays para OBS Studio — SouJava Brasília",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check public/panel.js && node --check public/overlay.js && node --check public/live-panel.js && node --check public/live-overlay.js && node --check lib/chat.js && node --check lib/oauth.js && node --check lib/qr.js",
+    "check": "node --check server.js && node --check public/panel.js && node --check public/overlay.js && node --check public/live-panel.js && node --check public/live-overlay.js && node --check lib/chat.js && node --check lib/oauth.js && node --check lib/qr.js && node --check lib/env.js && node --check public/reference-art.js && node --check lib/qr-legacy.js",
     "test": "node --test tests/*.test.js",
     "test:visual": "playwright test"
   },
   "dependencies": {
+    "dotenv": "^18.0.8",
     "express": "^4.21.2",
     "qrcode": "^1.5.4",
     "ws": "^8.18.0"

@@ -47,7 +47,7 @@ O compositor tenta reposicionar chat/destaque para uma área livre quando QR, ti
 
 `data/settings.json` continua sendo o estado local. A primeira leitura de dados v2 gera `settings.json.v2.bak`, sem descartar perfis nem imagens. Perfis salvam aparência, não mensagens nem credenciais. Faça backup da pasta `data/` para transportar seus dados; ela é ignorada pelo Git. Não substitua essa pasta por arquivos de demonstração.
 
-API keys e tokens ficam só em memória no backend. Ao reiniciar, não há reconexão automática; é preciso conectar novamente. A chave digitada é apagada do campo após conectar. Tokens OAuth são descartados ao desconectar e expiram sem renovação silenciosa. O servidor não registra mensagens nem segredos. O painel e o overlay recebem mensagens durante a sessão: trate a transmissão como pública.
+A chave manual e os tokens ficam só em memória no backend. Opcionalmente, salve a chave no arquivo local `.env` da raiz (texto simples, ignorado pelo Git): copie `.env.example` para `.env` e preencha `YOUTUBE_API_KEY=SUA_CHAVE_LOCAL`. O arquivo é carregado automaticamente a cada inicialização, sem redigitar a chave. O painel mostra apenas “API Key configurada no servidor”. Sem essa configuração, a entrada manual continua disponível. A variável já definida no ambiente tem prioridade sobre o `.env`; no modo API Key, a chave do servidor tem prioridade sobre a manual. Reinicie após alterar o arquivo. OAuth usa exclusivamente seu token. Ao reiniciar, não há reconexão automática; é preciso conectar novamente. A chave digitada é apagada do campo após conectar. Tokens OAuth são descartados ao desconectar e expiram sem renovação silenciosa. O servidor não registra mensagens nem segredos. O painel e o overlay recebem mensagens durante a sessão: trate a transmissão como pública.
 
 Veja [configuração do YouTube](docs/CONFIGURAR_YOUTUBE.md), [testes realizados](docs/TESTES.md) e [comparação visual](docs/COMPARACAO.html). Capturas estão em `docs/capturas/`.
 
@@ -61,3 +61,9 @@ npm run test:visual
 ```
 
 Os testes usam dados temporários, mocks de Google e portas 3137/3138. Não precisam de credenciais. Nenhuma conexão Google real, aprovação OAuth ou execução no OBS foi validada nesta entrega.
+
+## Acabamento visual refinado
+
+Os ilustrados agora oferecem **Acabamento ilustrado → Referência original • refinado**, além de **Ilustrado v3 anterior**. Veja [a revisão lado a lado](docs/REVISAO_VISUAL.html) e [o relatório de refinamento](docs/REFINAMENTO_VISUAL.md).
+
+No aviso, uma quebra de linha separa a chamada forte do texto secundário. No QR estilizado, o upload é inserido no centro do símbolo; controles específicos permitem trocar as três cores dos módulos, com contraste protegido. A marca padrão usa o emblema da referência fornecida e texto vivo. Códigos densos crescem automaticamente para preservar leitura. O modelo simples e o Default v2 permanecem disponíveis.

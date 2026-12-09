@@ -60,3 +60,26 @@ Veja [COMPARACAO.html](COMPARACAO.html) para abrir referências e capturas lado 
 
 Git local: commit de baseline original v2, branch `feature/v3`. Nenhum remote, push, recurso Cloud ou serviço pago foi criado.
 
+
+## Melhoria: chave automática via .env
+
+Validação adicional em 19/10/2026, sem credenciais reais:
+
+| Comando / cobertura adicional | Resultado |
+|---|---|
+| `npm run check` incluindo `lib/env.js` | Passou |
+| `npm test` — 13 testes no total | Passou |
+| Arquivo ausente/vazio, chave no `.env`, prioridade da variável do sistema, carga pela raiz mesmo com outro diretório atual | Passou |
+| Chave do servidor usada automaticamente no backend; fallback manual; OAuth sem API Key anexada | Passou com mocks |
+| Apenas booleano em `/api/youtube/config`; chave fora de API/WS/settings/logs; `.env` não servido por HTTP | Passou |
+| `npm run test:visual` — 4 testes no total | Passou |
+| Painel mostra “API Key configurada no servidor”, campo sem valor; sem configuração mantém entrada manual | Passou |
+| `git check-ignore .env` e exceção de `.env.example` | `.env` ignorado; exemplo versionável |
+
+A carga usa `dotenv` (compatível com o requisito Node.js 20), sem substituir variáveis já existentes no processo. Nenhum arquivo `.env` real foi criado ou preenchido, e nenhuma chave real foi usada. O `.env.example` contém somente `YOUTUBE_API_KEY=`. Os testes de ausência de vazamento usam valores fictícios.
+
+## Refinamento visual das quatro referências
+
+A suíte foi ampliada para **15 testes Node e 6 testes Playwright**, todos aprovados. Foram decodificadas as 24 combinações QR anteriores, 40 novas combinações com URLs curtas/longas, tamanhos por densidade, logo padrão/customizada e cores personalizadas, além de quatro leituras dos pixels efetivamente exibidos no navegador. As capturas individuais em 1080p e 720p foram comparadas visualmente com as quatro referências, com ajustes de tipografia, cargo, molduras, proporções e decoração após as primeiras rodadas.
+
+Veja [REFINAMENTO_VISUAL.md](REFINAMENTO_VISUAL.md) para os comandos exatos, alterações, limites de QR denso e origem dos assets; abra [REVISAO_VISUAL.html](REVISAO_VISUAL.html) para conferir cada referência lado a lado com a captura atual. Os testes e capturas anteriores permanecem disponíveis. A validação em OBS real e as pendências externas Google não foram alteradas.

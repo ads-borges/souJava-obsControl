@@ -40,6 +40,7 @@ function updateTickerPositionOptions(preferred){const select=$('tickerPosition')
 }
 function imageField(key){return key==='speaker'?'photo':'art'}
 function updateImageStatus(key){const has=!!draft?.[key]?.[imageField(key)];const label=key==='speaker'?'foto':key==='qr'?'logo':'imagem';const el=$(key+'ImageStatus');el.classList.toggle('has-image',has);
+ if(!has&&key==='qr'&&$('qrVariant').value==='styled') {el.textContent='Sem upload: o QR refinado usa a marca central SouJava da referência. Você pode enviar outra logo.';return}if(!has&&key==='ticker'&&$('tickerDesign')?.value!=='legacy'){el.textContent='Sem upload: o acabamento refinado usa a marca SouJava da referência. O anterior continua com fallback simples.';return}
  el.textContent=has?`✓ ${label} enviada. Você pode alternar entre o modelo simples e o ilustrado.`:`Sem ${label}. O modelo simples será exibido automaticamente.`;
 }
 function render(s){draft=clone(s);
@@ -75,7 +76,7 @@ async function uploadImage(key,file){if(!file)return;if(!['image/png','image/jpe
  pendingUploads++;notify('Enviando imagem...');try{
   const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Falha ao ler imagem'));reader.readAsDataURL(file)});
   const result=await request('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});
-  draft[key][imageField(key)]=result.path;$(key+'Variant').value='illustrated';updateImageStatus(key);notify('Imagem enviada. Clique em “Aplicar alterações” para exibi-la no OBS.');
+  draft[key][imageField(key)]=result.path;if(!(key==='qr'&&$('qrVariant').value==='styled'))$(key+'Variant').value='illustrated';updateImageStatus(key);notify('Imagem enviada. Clique em “Aplicar alterações” para exibi-la no OBS.');
  }catch(e){notify('Falha no upload: '+e.message,true)}finally{pendingUploads--;$(key+'File').value=''}
 }
 function renderPresets(selected='default'){$('presetSelect').replaceChildren();const base=document.createElement('option');base.value='default';base.textContent='⭐ Default • visual original';$('presetSelect').append(base);

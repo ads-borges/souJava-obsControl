@@ -11,7 +11,18 @@ A implementação usa endpoints oficiais. Demo é um simulador separado. Não h�
 5. Execute o app; em **YouTube Live → Chave própria**, cole a chave e a URL/ID da live, depois **Conectar**. São aceitos IDs de 11 caracteres, watch?v=, youtu.be e youtube.com/live/.
 6. O backend consulta `videos.list(part=liveStreamingDetails)` e usa `activeLiveChatId`. Vídeo privado, chat desabilitado, ausência de live ou permissão insuficiente aparecem como erro/sem chat. API key não contorna autorização. Se necessário, escolha OAuth.
 
-Alternativa para não digitar no navegador:
+Para não digitar novamente a cada execução, copie o exemplo na raiz (apenas se ainda não existir um `.env`):
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Preencha `YOUTUBE_API_KEY=SUA_CHAVE_LOCAL`, salve e execute `npm start`. A aplicação carrega o arquivo da raiz automaticamente, mesmo iniciada de outro diretório. No painel aparecerá somente **API Key configurada no servidor**; informe a live e clique Conectar. O valor nunca é enviado ao frontend. Sem chave configurada, use o campo manual. Reinicie o servidor após editar o arquivo.
+
+O `.env` guarda a chave em texto simples no computador: mantenha-o privado e fora de compartilhamentos; ele está no `.gitignore`. O `.env.example` é versionado e contém apenas `YOUTUBE_API_KEY=`. Uma variável já definida no processo tem prioridade sobre o arquivo, e a chave do servidor tem prioridade sobre a manual no modo API Key. OAuth continua usando apenas o token.
+
+Alternativa por variável no PowerShell:
 
 ```powershell
 $env:YOUTUBE_API_KEY = 'SUA_CHAVE_LOCAL'
