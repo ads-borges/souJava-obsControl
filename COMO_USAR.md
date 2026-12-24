@@ -1,69 +1,75 @@
-# SouJava OBS Control v3 — Como usar
+# SouJava OBS Control — Manual do operador
 
-Evolução incremental da base v2: mantém palestrante, QR, ticker estático/rolante, uploads, seis posições, cores e até 30 perfis. Acrescenta YouTube Live, Demo offline, chat compacto e comentário destacado independente.
+Use o **painel** para escolher o que vai ao ar. No OBS Studio, a fonte **Navegador** exibe esses elementos sobre a câmera e os slides.
 
-## Iniciar no Windows
+## Antes de entrar ao vivo
 
-Instale Node.js 20 ou superior. No PowerShell, dentro desta pasta:
+- [ ] Abra o [painel local](http://localhost:3030) e confirme a cena correta no OBS.
+- [ ] Confira nome, cargo e foto do palestrante da vez.
+- [ ] Leia o QR Code com o celular na saída do OBS e confira o destino.
+- [ ] Teste um destaque e verifique se ele deixa os slides legíveis.
+- [ ] Desligue o Demo, limpe as mensagens de ensaio e confira a live selecionada.
+- [ ] Oculte o que não deve aparecer na abertura e clique em **Aplicar alterações no OBS**.
 
-```powershell
-npm ci
-npm start
-```
+> **Se algo errado aparecer ao vivo**, oculte a fonte Navegador pelo ícone de olho em Fontes. Isso retira todos os elementos dessa fonte. Corrija no painel, aplique e confira a prévia antes de voltar a exibi-la.
 
-Abra [painel](http://localhost:3030). O servidor escuta exclusivamente em `127.0.0.1`. Não exponha a porta à rede. Encerre com Ctrl+C. A v2 não deve estar usando a mesma porta.
+## 1. Iniciar no Windows
 
-## OBS Studio
+Na primeira instalação, use Node.js 20 ou superior. Abra o PowerShell na pasta que contém `package.json` e instale as dependências com `npm ci`.
 
-1. Em **Fontes → + → Navegador**, crie “SouJava v3”.
-2. URL: `http://localhost:3030/overlay.html`.
-3. Largura 1920, altura 1080 (ou 1280 × 720 para canvas 720p). FPS 30.
-4. Coloque a fonte acima da câmera/apresentação. O fundo é transparente.
-5. No painel, marque Exibir nos elementos desejados e clique **Aplicar alterações no OBS**.
+A cada evento, execute `npm start` nessa pasta. Mantenha o terminal aberto e acesse o [painel](http://localhost:3030) no mesmo computador. O servidor é local: não exponha a porta 3030 à rede.
 
-A prévia usa a mesma fonte e WebSocket do OBS. Nenhuma janela de overlay abre uma segunda leitura do YouTube. O status “OBS conectado” existente indica conexão do painel ao servidor, não detecta o processo do OBS.
+## 2. Preparar a cena no OBS Studio
 
-## Experimentar sem Google
+1.  Selecione a cena. Em **Fontes → + → Navegador**, crie uma fonte chamada **SouJava Control**. Se ela já existir, confira as propriedades em vez de duplicá-la.
+2.  Informe `http://localhost:3030/overlay.html`. Não use o endereço do painel nessa fonte.
+3.  Use **1920 × 1080** para uma tela de 1080p ou **1280 × 720** para 720p. Configure **30 FPS**.
+4.  Posicione a fonte acima da câmera e da apresentação na lista de fontes.
+5.  No painel, marque **Exibir** no elemento desejado e clique em **Aplicar alterações no OBS**. Confira o resultado na cena.
 
-Na seção **YouTube Live**, envie uma mensagem Demo ou inicie o Demo periódico. Abra “Chat compacto e destaque”, marque **Exibir chat** e aplique. O Demo está sempre identificado e não representa conexão real com YouTube. Para pará-lo, use o mesmo botão ou **Desconectar e limpar**.
+**“OBS conectado”** indica que o painel está conectado ao servidor local. Não confirma que o OBS está aberto nem que a fonte está visível.
 
-Cada mensagem do painel tem **Destacar**; **Remover destaque** retira o cartão. Duração 0 mantém o destaque até remoção; 5/10/15/30 segundos são exemplos temporizados. A duração é capturada no instante do clique. O aviso estático continua independente. O chat do OBS pode ser desligado sem parar a leitura no painel.
+## 3. Ensaiar sem conta Google
 
-Chat: no máximo cinco mensagens, largura até 25%, altura até 30%; expiração padrão 10s e fade 400ms. Não há coluna nem moldura quando vazio. Fonte e espaçamento se adaptam ao canvas e à capacidade. Texto completo permanece no painel; no destaque, mensagens extensas usam fonte menor e rolagem suave automática. O painel guarda somente as 100 mensagens mais recentes em memória.
+Em **Chat compacto e destaque**, marque **Exibir chat** e aplique. Em **YouTube Live**, envie uma mensagem Demo ou inicie o Demo periódico. Confira se a mensagem aparece no OBS e clique em **Destacar**. Depois, use **Remover destaque**.
 
-## Visuais e imagens
+Encerre o ensaio com **Desconectar e limpar** antes de conectar a live real. O Demo testa a exibição, não a conexão com o YouTube.
 
-- Palestrante simples continua disponível. **Ilustrado sem foto** reconstrói a faixa extensa; **Com foto • ilustrado** usa exclusivamente o upload real. Sem foto, esse último recua ao simples.
-- Nome, handle opcional e cargo são dinâmicos. As silhuetas de Brasília são SVG autoral, e molduras/padrões são CSS; as referências PNG não são fundos de overlays.
-- O aviso ilustrado requer imagem enviada e inclui megafone SVG e silhueta. Sem imagem, volta ao simples.
-- QR simples, ilustrado v2 e **QR estilizado escaneável**. O campo “Logo / arte de apoio” é o upload específico de logo; no estilizado ele também aparece no centro controlado do símbolo. Sem logo, usa marca textual editável e não inventa uma marca oficial.
-- QR estilizado usa matriz real da URL, correção H, quatro módulos de quiet zone, localizadores arredondados e duas paletas seguras. O dourado é escurecido para preservar contraste. Decoração fica fora da quiet zone.
-- O QR deve continuar grande no vídeo final: leitura por câmera distante depende da resolução, compressão e distância. Confira com o celular na saída real do OBS.
-- Cores globais e por elemento continuam disponíveis; QR usa paletas limitadas para manter contraste. **Default** restaura as cores/aparência originais v2 preservando textos, URL, handle e estados de exibição originais. Configurações novas voltam aos defaults discretos v3.
+## 4. Conduzir a transmissão
 
-O compositor tenta reposicionar chat/destaque para uma área livre quando QR, ticker ou palestrante ocupam a mesma região. Os elementos v2 têm prioridade; se não existe espaço livre, o novo cartão fica temporariamente invisível. Evite lotar o canvas com avisos extensos e prefira QR no topo quando usar chat/destaque no rodapé.
+### Apresentar uma pessoa
 
-## Persistência e privacidade
+Preencha nome, cargo e, se desejar, o identificador de rede social. Escolha **Ilustrado sem foto** ou envie uma imagem para **Com foto • ilustrado**. Sem o arquivo, o painel usa o modelo simples. Marque **Exibir** e aplique. Ao terminar a apresentação, desmarque e aplique novamente.
 
-`data/settings.json` continua sendo o estado local. A primeira leitura de dados v2 gera `settings.json.v2.bak`, sem descartar perfis nem imagens. Perfis salvam aparência, não mensagens nem credenciais. Faça backup da pasta `data/` para transportar seus dados; ela é ignorada pelo Git. Não substitua essa pasta por arquivos de demonstração.
+### Divulgar um link ou aviso
 
-A chave manual e os tokens ficam só em memória no backend. Opcionalmente, salve a chave no arquivo local `.env` da raiz (texto simples, ignorado pelo Git): copie `.env.example` para `.env` e preencha `YOUTUBE_API_KEY=SUA_CHAVE_LOCAL`. O arquivo é carregado automaticamente a cada inicialização, sem redigitar a chave. O painel mostra apenas “API Key configurada no servidor”. Sem essa configuração, a entrada manual continua disponível. A variável já definida no ambiente tem prioridade sobre o `.env`; no modo API Key, a chave do servidor tem prioridade sobre a manual. Reinicie após alterar o arquivo. OAuth usa exclusivamente seu token. Ao reiniciar, não há reconexão automática; é preciso conectar novamente. A chave digitada é apagada do campo após conectar. Tokens OAuth são descartados ao desconectar e expiram sem renovação silenciosa. O servidor não registra mensagens nem segredos. O painel e o overlay recebem mensagens durante a sessão: trate a transmissão como pública.
+Informe a URL do QR Code. Para incluir um logotipo, use **Logo / arte de apoio**. Se houver chat no rodapé, prefira o QR no topo. Teste a leitura depois de qualquer mudança de tamanho ou posição.
 
-Veja [configuração do YouTube](docs/CONFIGURAR_YOUTUBE.md), [testes realizados](docs/TESTES.md) e [comparação visual](docs/COMPARACAO.html). Capturas estão em `docs/capturas/`.
+Use um aviso fixo para uma mensagem curta ou a faixa rolante para um comunicado maior. O aviso ilustrado precisa de uma imagem enviada; sem ela, aparece o modelo simples.
 
-## Verificação local
+### Reutilizar a aparência
 
-```powershell
-npm run check
-npm test
-npx playwright install chromium
-npm run test:visual
-```
+O painel aceita até 30 perfis de aparência. Ao carregar um perfil, revise textos, imagens e links antes de aplicar. Perfis não armazenam mensagens nem credenciais. **Default** restaura a aparência original; não use esse botão para limpar o conteúdo do evento.
 
-Os testes usam dados temporários, mocks de Google e portas 3137/3138. Não precisam de credenciais. Nenhuma conexão Google real, aprovação OAuth ou execução no OBS foi validada nesta entrega.
+### Receber perguntas do YouTube
 
-## Acabamento visual refinado
+1.  Antes do evento, siga o [guia de configuração do YouTube Live](docs/CONFIGURAR_YOUTUBE.md). Se usar **Chave própria**, informe a chave e o endereço da transmissão na seção **YouTube Live**.
+2.  Confirme a chegada de uma mensagem real no painel. Para moderar antes de exibir, mantenha **Exibir chat** desmarcado e aplique. O painel continua recebendo mensagens.
+3.  Leia a pergunta inteira. Escolha a duração **antes** de clicar em **Destacar**. Com duração **0**, o cartão permanece até você clicar em **Remover destaque**. Para uma retirada automática, escolha, por exemplo, 15 segundos.
+4.  Se optar pelo chat visível, a tela mostra até cinco mensagens. Por padrão, cada uma expira em 10 segundos. O painel mantém as 100 mais recentes em memória.
 
-Os ilustrados agora oferecem **Acabamento ilustrado → Referência original • refinado**, além de **Ilustrado v3 anterior**. Veja [a revisão lado a lado](docs/REVISAO_VISUAL.html) e [o relatório de refinamento](docs/REFINAMENTO_VISUAL.md).
+## 5. Resolver problemas durante o evento
 
-No aviso, uma quebra de linha separa a chamada forte do texto secundário. No QR estilizado, o upload é inserido no centro do símbolo; controles específicos permitem trocar as três cores dos módulos, com contraste protegido. A marca padrão usa o emblema da referência fornecida e texto vivo. Códigos densos crescem automaticamente para preservar leitura. O modelo simples e o Default v2 permanecem disponíveis.
+| Sintoma                              | O que conferir                                                                                                                                      |
+|--------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| O painel não abre                    | Veja se `npm start` continua ativo. Se a porta 3030 estiver ocupada, confira se já há outra instância do aplicativo aberta.                         |
+| A cena está vazia                    | Confira a URL com `/overlay.html`, o ícone de olho e a ordem das fontes. Marque **Exibir** e aplique. Sem elementos ativos, o fundo é transparente. |
+| O destaque sumiu                     | Remova um aviso ou mova o QR para liberar espaço. Quando não há área livre, o cartão pode ficar oculto. Confira também a duração escolhida.         |
+| O Demo funciona, mas o chat real não | Confira a transmissão e as credenciais no guia do YouTube. Enquanto isso, mantenha o chat oculto e prossiga com a palestra.                         |
+| O celular não lê o QR                | Aumente o código, mantenha espaço livre ao redor e teste na resolução final do vídeo.                                                               |
+
+## 6. Encerrar
+
+Remova o destaque, use **Desconectar e limpar**, oculte os elementos e aplique. Depois de encerrar a transmissão no OBS, pressione `Ctrl+C` no terminal para parar o servidor.
+
+Para trocar de computador, faça uma cópia privada da pasta `data/`, que contém as configurações locais. Não publique essa pasta, o arquivo `.env`, chaves ou tokens no GitHub.
